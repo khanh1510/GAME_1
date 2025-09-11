@@ -105,7 +105,7 @@ class App:
         if self.on_init() is None:
             self.__is_running = False
 
-        clock = pygame.time.Clock()  # Thêm clock để giới hạn FPS
+        clock = pygame.time.Clock()  # Thêm clock để giới hạn FPSx``
 
         while self.__is_running:
             for event in pygame.event.get():

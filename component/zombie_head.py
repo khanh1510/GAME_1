@@ -1,6 +1,6 @@
 import pygame
-import time
 import random
+
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 964
 
@@ -24,7 +24,6 @@ class ZombieHead(pygame.sprite.Sprite):
         # Frame đầu tiên
         self.frame = 0
         self.image = self.images[self.frame]
-        self.animation_timer = 0
 
         # Spawn ở ngoài rìa trái màn hình
         spawn_x, spawn_y = spawn_data.spawn_point()
@@ -34,7 +33,9 @@ class ZombieHead(pygame.sprite.Sprite):
         # Tốc độ đi sang phải
         self.speed = 1
 
-        self.frame_delay = 1000   # càng lớn thì zombie đổi frame càng chậm
+        # Animation delay (ms)
+        self.frame_delay = 150   # đổi frame mỗi 150ms (≈ 6fps)
+        self.last_update = pygame.time.get_ticks()
 
         # Mask cho collision
         self.mask = pygame.mask.from_surface(self.image)
@@ -48,12 +49,11 @@ class ZombieHead(pygame.sprite.Sprite):
 
     def update(self):
         # Animation theo thời gian
-        self.animation_timer += 1
-        if self.animation_timer >= 1000:
-            self.animation_timer = 0
+        now = pygame.time.get_ticks()
+        if now - self.last_update >= self.frame_delay:
+            self.last_update = now
             self.frame = (self.frame + 1) % len(self.images)
             self.image = self.images[self.frame]
-
 
         # Di chuyển từ trái sang phải
         self.rect.x += self.speed
