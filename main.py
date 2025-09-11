@@ -4,6 +4,7 @@ from pygame.locals import *
 from component.spawn_data import SpawnData
 from component.game_stats import GameStat
 from component.zombie_head import ZombieHead
+from component.hammer import Hammer
 import random
 import time
 
@@ -25,6 +26,7 @@ class App:
         self.size = self.width, self.height = SCREEN_WIDTH, SCREEN_HEIGHT
         self.__background = None
         self.all_sprites = pygame.sprite.Group()
+        self.hammer_sprites = pygame.sprite.Group()
         self.spawn_data = SpawnData()
         self.spawn_timer = 1000
         self.__game_stat = GameStat()
@@ -58,13 +60,22 @@ class App:
             self.__is_running = False
         
         # Cập nhật bảng điểm 
-        elif event.type == pygame.MOUSEBUTTONDOWN:
+        elif event.type == pygame.MOUSEBUTTONDOWN:            
+            # Tạo búa tại vị trí click
+            hammer = Hammer(event.pos)
+            self.hammer_sprites.add(hammer)
+
+            # Kiểm tra trúng zombie
+            hit_any = False
             for sprite in self.all_sprites:
                 if isinstance(sprite, ZombieHead) and sprite.check_hit(event.pos):
                     sprite.on_smashed()
-                    self.__game_stat.update_score(hit=True)      # Cập nhật cộng điểm trúng khi click trúng zombie
-                else: 
-                    self.__game_stat.update_score(hit=False)     # Cập nhật cộng điểm hụt khi click hụt zombie
+                    self.__game_stat.update_score(hit=True)
+                    hit_any = True
+
+            if not hit_any:
+                self.__game_stat.update_score(hit=False)
+
 
     def on_loop(self):
         """
@@ -76,6 +87,8 @@ class App:
         for sprite in self.all_sprites:
             sprite.update()  # Gọi phương thức update của mỗi sprite
         self.all_sprites.update()
+        self.all_sprites.update()
+        self.hammer_sprites.update()
 
     def on_render(self):
         """
@@ -83,13 +96,10 @@ class App:
         """
         self.__displaying_surface.blit(self.__background, (0, 0))
         self.all_sprites.draw(self.__displaying_surface)
-        
-        
-        # Điểm lên màn hình 
+        self.hammer_sprites.draw(self.__displaying_surface)   # vẽ búa chồng lên
         self.__game_stat.display_stat(self.__displaying_surface)
-
-        # Cập nhật màn hình
         pygame.display.flip()
+
 
     def on_cleanup(self):
         """
@@ -114,7 +124,7 @@ class App:
             self.on_loop()
             self.on_render()
 
-            clock.tick(60)  # Giới hạn 60 FPS (mặc định game mượt mà)
+            clock.tick(30)  # Giới hạn 60 FPS (mặc định game mượt mà)
 
 
 if __name__ == "__main__":

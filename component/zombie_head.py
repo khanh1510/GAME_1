@@ -1,5 +1,6 @@
 import pygame
 import random
+import time
 
 SCREEN_WIDTH = 1280
 SCREEN_HEIGHT = 964
@@ -10,12 +11,12 @@ class ZombieHead(pygame.sprite.Sprite):
 
         # Load các frame zombie
         self.images = [
-            pygame.image.load("img/Walk1.png").convert_alpha(),
-            pygame.image.load("img/Walk2.png").convert_alpha(),
-            pygame.image.load("img/Walk3.png").convert_alpha(),
-            pygame.image.load("img/Walk4.png").convert_alpha(),
-            pygame.image.load("img/Walk5.png").convert_alpha(),
-            pygame.image.load("img/Walk6.png").convert_alpha(),
+            pygame.image.load("img/zome_walk/Walk1.png").convert_alpha(),
+            pygame.image.load("img/zome_walk/Walk2.png").convert_alpha(),
+            pygame.image.load("img/zome_walk/Walk3.png").convert_alpha(),
+            pygame.image.load("img/zome_walk/Walk4.png").convert_alpha(),
+            pygame.image.load("img/zome_walk/Walk5.png").convert_alpha(),
+            pygame.image.load("img/zome_walk/Walk6.png").convert_alpha(),
         ]
 
         # Resize nếu cần
@@ -34,7 +35,7 @@ class ZombieHead(pygame.sprite.Sprite):
         self.speed = 1
 
         # Animation delay (ms)
-        self.frame_delay = 150   # đổi frame mỗi 150ms (≈ 6fps)
+        self.frame_delay = 50   # đổi frame mỗi 150ms (≈ 6fps)
         self.last_update = pygame.time.get_ticks()
 
         # Mask cho collision
